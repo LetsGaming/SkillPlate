@@ -158,7 +158,7 @@ const handleNoAuth = async (
   try {
     await UserService.refreshToken();
     return await requestFn();
-  } catch (error) {
+  } catch {
     await UserService.logout();
     const msg = localizationService.t(
       "auth.session_expired",

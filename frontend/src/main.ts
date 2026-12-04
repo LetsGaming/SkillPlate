@@ -72,7 +72,7 @@ async function initializeApp() {
     fallback?: string,
   ) => {
     // Accessing .value here registers this function in Vue's dependency tracker
-    const _ = localizationService.locale.value;
+    void localizationService.locale.value;
     return localizationService.t(key, vars, fallback);
   };
 

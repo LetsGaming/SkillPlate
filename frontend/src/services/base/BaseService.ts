@@ -178,7 +178,8 @@ export abstract class BaseService {
     const cached = await storageService.get<{ data: T[] }>(cacheKey);
     const list = cached?.data ? [...cached.data] : [];
     const index = list.findIndex((x) => x.id === item.id);
-    index === -1 ? list.push(item) : (list[index] = item);
+    if (index === -1) list.push(item);
+    else list[index] = item;
     await this.saveAndNotify(cacheKey, eventKey, list, "data", keepOnClear);
   }
 }

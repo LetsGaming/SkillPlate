@@ -80,7 +80,7 @@ function getVulnerabilityCount(cwd, manager) {
       return v.low + v.moderate + v.high + v.critical;
     }
     return 0; // Simplified for non-npm managers
-  } catch (e) {
+  } catch {
     return 0;
   }
 }
@@ -94,7 +94,7 @@ function runSync(command, cwd) {
       env: { ...process.env, FORCE_COLOR: "true" },
     });
     return true;
-  } catch (err) {
+  } catch {
     return false;
   }
 }
@@ -104,14 +104,14 @@ function killTree(child) {
   if (process.platform === "win32") {
     try {
       execSync(`taskkill /pid ${child.pid} /T /F`, { stdio: "ignore" });
-    } catch (e) {}
+    } catch {}
   } else {
     try {
       process.kill(-child.pid, "SIGKILL");
-    } catch (e) {
+    } catch {
       try {
         child.kill("SIGKILL");
-      } catch (err) {}
+      } catch {}
     }
   }
 }
@@ -216,7 +216,6 @@ async function updateProject(fullPath) {
     }
 
     // 2. Install Strategy
-    let installSuccess = false;
     const strategies = [
       { name: "Default Install", cmd: `${manager} install` },
       {
@@ -236,7 +235,6 @@ async function updateProject(fullPath) {
         const vulnCount = getVulnerabilityCount(fullPath, manager);
         if (vulnCount === 0) {
           log.success("Installation clean.");
-          installSuccess = true;
           break;
         }
       }
