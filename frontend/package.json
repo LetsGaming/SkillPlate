@@ -37,9 +37,12 @@
     "jsdom": "^29.0.2",
     "terser": "^5.46.1",
     "typescript": "~6.0.2",
-    "vite": "~8.0.8",
+    "vite": "~8.4.1",
     "vitest": "^4.1.4",
     "vue-tsc": "^3.2.6"
   },
-  "description": "An Ionic project"
+  "description": "An Ionic project",
+  "overrides": {
+    "tar": "^8.1.2"
+  }
 }

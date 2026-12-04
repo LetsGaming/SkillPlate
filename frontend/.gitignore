@@ -31,5 +31,4 @@ npm-debug.log*
 /plugins
 /www
 
-package-lock.json
 pnpm-lock.yaml
